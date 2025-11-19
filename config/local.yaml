@@ -1,0 +1,8 @@
+env: "local"
+db_port: 8080
+db_url: "postgres://postgres:admin@localhost:5432/wasm_bot?sslmode=disable"
+max_pool_size: 2
+http_server:
+  address: "localhost:8082"
+  timeout: 4s
+  idle_timeout: 30s
