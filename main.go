@@ -17,5 +17,5 @@ func main() {
 	log.Info("initializing server", slog.String("address", cfg.Address))
 	log.Debug("logger debug mode enabled")
 
-	app.Run(cfg)
+	app.Run(cfg, log)
 }

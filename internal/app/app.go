@@ -11,12 +11,14 @@ import (
 	"time"
 
 	"github.com/Bulat103/wasm_bot_rest_server/config"
-	"github.com/Bulat103/wasm_bot_rest_server/internal/adapter/postgres"
-	"github.com/go-chi/chi/v5"
+	httpRouter "github.com/Bulat103/wasm_bot_rest_server/internal/controller/http"
+	"github.com/Bulat103/wasm_bot_rest_server/internal/repo/persistent"
+	"github.com/Bulat103/wasm_bot_rest_server/internal/usecase"
+	"github.com/Bulat103/wasm_bot_rest_server/pkg/postgres"
 )
 
 // Run creates objects via constructors.
-func Run(cfg *config.Config) { //nolint: gocyclo,cyclop,funlen,gocritic,nolintlint
+func Run(cfg *config.Config, l *slog.Logger) {
 
 	pg, err := postgres.New(cfg.DatabaseURL, postgres.MaxPoolSize(int(cfg.MaxPoolSize)))
 	if err != nil {
@@ -28,7 +30,10 @@ func Run(cfg *config.Config) { //nolint: gocyclo,cyclop,funlen,gocritic,nolintli
 	interrupt := make(chan os.Signal, 1)
 	signal.Notify(interrupt, os.Interrupt, syscall.SIGTERM)
 
-	router := chi.NewRouter()
+	botRepo := persistent.NewBotRepo(pg)
+	botUC := usecase.NewBotUseCase(botRepo)
+
+	router := httpRouter.NewRouter(botUC, l)
 
 	srv := &http.Server{
 		Addr:         cfg.Address,
