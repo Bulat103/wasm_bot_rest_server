@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/Bulat103/wasm_bot_rest_server/config"
-	"github.com/Bulat103/wasm_bot_rest_server/internal/adapter/postgres"
+	"github.com/Bulat103/wasm_bot_rest_server/internal/app"
 )
 
 func main() {
@@ -17,9 +17,5 @@ func main() {
 	log.Info("initializing server", slog.String("address", cfg.Address))
 	log.Debug("logger debug mode enabled")
 
-	pg, err := postgres.New(cfg.DatabaseURL, postgres.MaxPoolSize(int(cfg.MaxPoolSize)))
-	if err != nil {
-		log.Error("Error connect to DB")
-	}
-	defer pg.Close()
+	app.Run(cfg)
 }

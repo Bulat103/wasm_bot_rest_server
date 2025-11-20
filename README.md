@@ -3,11 +3,13 @@
 This repository contains a minimal Go REST server demonstrating a simplified hexagonal architecture and PostgreSQL connectivity.
 
 Key libraries used:
+
 - `cleanenv` for configuration
 - `chi` for HTTP routing
 - `pgx` (`pgxpool`) for PostgreSQL connection
 
 Project layout (simplified):
+
 - `config` - environment configuration
 - `internal/domain` - domain entities
 - `internal/adapter/db` - Postgres adapter implementing repository port
@@ -46,6 +48,7 @@ Endpoints
 Notes
 
 This is a small starting point; consider adding:
+
 - input validation
 - structured logging
 - pagination for listing
