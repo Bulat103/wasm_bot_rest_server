@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS wasm_versions;
+DROP TABLE IF EXISTS bots;
+DROP TABLE IF EXISTS users;
+
+DROP TYPE IF EXISTS wasm_status;
+DROP TYPE IF EXISTS bot_status;
